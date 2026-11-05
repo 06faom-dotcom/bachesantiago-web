@@ -9,6 +9,11 @@
 <meta name="description" content="Hagamos visibles los baches de Santiago, con datos reales que aporta la comunidad.">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="mapa/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BacheSantiago">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root { --fondo: #ffffff; --fondo2: #fff7ed; --texto: #1f2937; --suave: #5b6270; --primario: #c2410c; --marca: #ff7a1a;
   --sobre-primario: #ffffff; --borde: #e5e7eb; --tarjeta: #ffffff; }
@@ -64,6 +69,22 @@ section.bloque p.intro { color: var(--suave); margin: 0 0 28px; max-width: 40em;
 .compromisos div { border-left: 4px solid var(--marca); padding: 2px 0 2px 14px; }
 .compromisos strong { display: block; }
 .compromisos span { color: var(--suave); }
+.guia { border: 2px solid var(--primario); border-radius: 20px; padding: 6px 22px; background: var(--tarjeta); }
+.guia summary { cursor: pointer; font-weight: 800; font-size: 1.15rem; padding: 14px 0; list-style: none; }
+.guia summary::-webkit-details-marker { display: none; }
+.guia summary::after { content: ' ›'; color: var(--primario); }
+.guia[open] summary::after { content: ' ⌄'; }
+.guia ol { padding-left: 22px; margin: 0 0 12px; }
+.guia li { margin-bottom: 10px; }
+.guia li strong { display: block; }
+.guia .aviso { font-size: .92rem; color: var(--suave); border-top: 1px solid var(--borde); padding-top: 10px; }
+.instalar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.instalar div { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 18px 20px; }
+.instalar h3 { margin: 0 0 8px; }
+.instalar ol { margin: 0; padding-left: 20px; }
+.android-cta { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-top: 24px; padding: 18px 22px; border-radius: 20px; background: var(--fondo2); }
+.android-cta strong { font-size: 1.1rem; }
+@media (max-width: 760px) { .instalar { grid-template-columns: 1fr; } }
 footer.pie { border-top: 1px solid var(--borde); padding: 24px 0 40px; color: var(--suave); font-size: .92rem; }
 footer.pie .ancho { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 footer.pie button.contacto { font: inherit; font-weight: 700; color: var(--primario); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
@@ -149,6 +170,40 @@ dialog.contacto .cuenta { text-align: right; font-size: .85rem; color: var(--sua
 <p class="intro">Baches activos en cada comuna del piloto, según lo que reporta y confirma la comunidad. Sin puntajes ni ajustes: un bache real es uno.</p>
 <ul class="indice" id="indice"><li><span class="comuna">Cargando…</span></li></ul>
 <p class="estado-indice" id="estado-indice"></p>
+</div>
+</section>
+
+<section class="bloque" id="guia-danos">
+<div class="ancho">
+<details class="guia">
+<summary>🚗 ¿Un bache dañó tu auto?</summary>
+<p>Qué puedes hacer, paso a paso. En Chile, la municipalidad o el Fisco pueden ser responsables de los daños causados por el mal estado de una calle o por su falta de señalización.</p>
+<ol>
+<li><strong>Ponte a salvo</strong>Detente donde no corras peligro y señaliza si es necesario. No te bajes en medio del tránsito para sacar fotos.</li>
+<li><strong>Registra todo</strong>Saca fotos del bache (con algo que muestre su tamaño), del daño y del lugar. Anota la fecha, la hora y la dirección exacta, y los datos de testigos si los hay. Si lo reportas en BacheSantiago, queda un registro público con la fecha.</li>
+<li><strong>Deja constancia en Carabineros</strong>Puedes hacerlo en la comisaría más cercana. Pide una copia o el número de la constancia.</li>
+<li><strong>Guarda los comprobantes</strong>Presupuestos, boletas o facturas de la reparación, de la grúa y de otros gastos que hayas tenido.</li>
+<li><strong>Reclama por escrito</strong>A quien está a cargo de la vía: en calles de la comuna, la municipalidad (oficina de partes u OIRS); en autopistas concesionadas, la concesionaria; en rutas a cargo del Estado, la Dirección de Vialidad o el SERVIU. Pide el número de ingreso. Muchas veces la municipalidad no paga directamente y deriva el caso a su seguro o a los tribunales.</li>
+<li><strong>Si no hay solución</strong>Puedes presentar una demanda, en el Juzgado de Policía Local o en un tribunal civil según el caso. La Ley de Tránsito (Ley 18.290, art. 169) y la Ley de Municipalidades (Ley 18.695, art. 152, falta de servicio) son la base habitual. Ten presente los plazos: el general para cobrar daños es de 4 años desde el hecho (Código Civil, art. 2332), pero conviene actuar pronto.</li>
+<li><strong>Busca orientación</strong>La Corporación de Asistencia Judicial orienta gratis. También puedes consultar a un abogado y revisar si tu seguro cubre el daño.</li>
+</ol>
+<p class="aviso">Esta guía es información general y no es asesoría legal. Cada caso depende de los hechos y de la prueba. BacheSantiago no garantiza resultados ni actúa en tu nombre.</p>
+</details>
+</div>
+</section>
+
+<section class="bloque tenue" id="instalar">
+<div class="ancho">
+<h2>Úsala como una app, sin descargar nada</h2>
+<p class="intro">Agrega BacheSantiago a la pantalla de inicio de tu teléfono: se abre con su ícono y a pantalla completa.</p>
+<div class="instalar">
+<div><h3>iPhone (Safari)</h3><ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong> (el cuadrado con la flecha).</li><li>Elige <strong>Agregar a pantalla de inicio</strong> y toca <strong>Agregar</strong>.</li></ol></div>
+<div><h3>Android (Chrome)</h3><ol><li>Abre esta página en <strong>Chrome</strong>.</li><li>Toca el menú <strong>⋮</strong>.</li><li>Elige <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>.</li></ol></div>
+</div>
+<div class="android-cta">
+<strong>¿Reportas seguido? Descarga la app para Android</strong>
+<a class="boton principal" href="descargar/" style="background:var(--primario);color:var(--sobre-primario);box-shadow:none">Descargar la app</a>
+</div>
 </div>
 </section>
 
