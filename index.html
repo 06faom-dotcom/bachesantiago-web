@@ -82,6 +82,16 @@ section.bloque p.intro { color: var(--suave); margin: 0 0 28px; max-width: 40em;
 .instalar div { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 18px 20px; }
 .instalar h3 { margin: 0 0 8px; }
 .instalar ol { margin: 0; padding-left: 20px; }
+.agregar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 0 0 20px; padding: 18px 22px; border-radius: 20px; background: var(--tarjeta); border: 2px solid var(--primario); }
+.agregar[hidden] { display: none; }
+.agregar p { margin: 0; font-weight: 700; flex: 1 1 260px; }
+.agregar .boton { background: var(--primario); color: var(--sobre-primario); border: 0; cursor: pointer; font-family: inherit; }
+.guia-ios { border: 0; border-radius: 24px 24px 0 0; margin: auto auto 0; width: min(100%, 520px); max-width: 100%; padding: 22px 22px 28px; background: var(--tarjeta); color: var(--texto); }
+.guia-ios::backdrop { background: rgba(0,0,0,.45); }
+.guia-ios h3 { margin: 0 0 12px; font-size: 1.25rem; }
+.guia-ios ol { margin: 0 0 16px; padding-left: 22px; line-height: 1.6; }
+.guia-ios .flecha { text-align: center; font-size: 2.4rem; line-height: 1; margin-top: 4px; animation: bajar 1s ease-in-out infinite alternate; }
+@keyframes bajar { from { transform: translateY(0); } to { transform: translateY(8px); } }
 .android-cta { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-top: 24px; padding: 18px 22px; border-radius: 20px; background: var(--fondo2); }
 .android-cta strong { font-size: 1.1rem; }
 @media (max-width: 760px) { .instalar { grid-template-columns: 1fr; } }
@@ -196,6 +206,20 @@ dialog.contacto .cuenta { text-align: right; font-size: .85rem; color: var(--sua
 <div class="ancho">
 <h2>Úsala como una app, sin descargar nada</h2>
 <p class="intro">Agrega BacheSantiago a la pantalla de inicio de tu teléfono: se abre con su ícono y a pantalla completa.</p>
+<div class="agregar" id="agregar" hidden>
+<p>¿Quieres el ícono de BacheSantiago en tu pantalla de inicio? Presiona aquí:</p>
+<button type="button" class="boton" id="agregar-inicio">📲 Agregar a mi pantalla de inicio</button>
+</div>
+<dialog class="guia-ios" id="guia-ios" aria-labelledby="guia-ios-titulo">
+<h3 id="guia-ios-titulo">Agrégala a tu pantalla de inicio</h3>
+<ol>
+<li>Toca <strong>Compartir</strong> <span aria-hidden="true">⬆️</span> en la barra de Safari (abajo; si no lo ves, toca primero <strong>⋯</strong>).</li>
+<li>Elige <strong>Agregar a pantalla de inicio</strong>.</li>
+<li>Toca <strong>Agregar</strong>. Listo: queda el ícono de BacheSantiago.</li>
+</ol>
+<button type="button" class="boton" id="guia-ios-cerrar" style="width:100%;background:var(--primario);color:var(--sobre-primario);border:0;font-family:inherit">Entendido</button>
+<div class="flecha" aria-hidden="true">⬇️</div>
+</dialog>
 <div class="instalar">
 <div><h3>iPhone (Safari)</h3><ol><li>Abre esta página en <strong>Safari</strong>.</li><li>Toca <strong>Compartir</strong> (el cuadrado con la flecha).</li><li>Elige <strong>Agregar a pantalla de inicio</strong> y toca <strong>Agregar</strong>.</li></ol></div>
 <div><h3>Android (Chrome)</h3><ol><li>Abre esta página en <strong>Chrome</strong>.</li><li>Toca el menú <strong>⋮</strong>.</li><li>Elige <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>.</li></ol></div>
@@ -341,6 +365,34 @@ dialog.contacto .cuenta { text-align: right; font-size: .85rem; color: var(--sua
       .catch(function () { estado.textContent = TEXTOS.error; })
       .then(function () { enviar.disabled = false; });
   });
+})();
+</script>
+<script>
+(function () {
+  var caja = document.getElementById('agregar');
+  var boton = document.getElementById('agregar-inicio');
+  var guia = document.getElementById('guia-ios');
+  if (!caja) return;
+  var instalada = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (instalada) return;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var aviso = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); aviso = e; caja.hidden = false; });
+  window.addEventListener('appinstalled', function () { caja.hidden = true; });
+  if (ios) caja.hidden = false;
+  boton.addEventListener('click', function () {
+    if (aviso) {
+      try {
+        aviso.prompt();
+        aviso.userChoice.then(function (r) { if (r.outcome === 'accepted') caja.hidden = true; });
+        aviso = null;
+        return;
+      } catch (e) { /* el navegador no lo permitió: se muestran los pasos */ }
+    }
+    if (typeof guia.showModal === 'function') guia.showModal(); else guia.setAttribute('open', '');
+  });
+  document.getElementById('guia-ios-cerrar').addEventListener('click', function () { guia.close(); });
+  guia.addEventListener('click', function (e) { if (e.target === guia) guia.close(); });
 })();
 </script>
 </body>
